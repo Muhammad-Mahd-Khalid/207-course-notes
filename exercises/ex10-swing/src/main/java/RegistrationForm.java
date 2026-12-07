@@ -1,4 +1,8 @@
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -9,48 +13,68 @@ import javax.swing.SwingUtilities;
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
  *
- * Press ▶ on {@code main} to open the window. Right now every component is
- * crammed into a single row. Rearrange the components in {@link #buildForm()} —
- * using nested panels and layout managers (see 4.2) — so the window matches the
- * target screenshot in the notes: the two labelled text fields stacked
- * vertically, with the "Submit" and "Cancel" buttons centred in a row beneath
- * them.
- *
- * There is no automated test for this exercise: you check it by running it and
- * comparing with the picture. See "4.5 Testing UI code" for why UI layout is
- * usually verified by eye rather than by a test.
- *
- * Relevant reading: 4.1 Creating and showing a window, 4.2 Java Swing visual
- * components.
+ * Rearranges the components using nested panels and layout managers so that
+ * the two labelled text fields are stacked vertically, and the Submit and
+ * Cancel buttons are centred in a row beneath them.
  */
 public class RegistrationForm {
 
-  /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
-   *
-   * @return the form's root panel
-   */
-  public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
-  }
+    /**
+     * Builds the form panel.
+     *
+     * @return the form's root panel
+     */
+    public static JPanel buildForm() {
+        // Use GridBagLayout to align the labels and text fields into neat columns
+        JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-  /** Shows the form in a window so you can compare it with the target picture. */
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(
-        () -> {
-          JFrame frame = new JFrame("Registration");
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          frame.setContentPane(buildForm());
-          frame.pack();
-          frame.setVisible(true);
-        });
-  }
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.anchor = GridBagConstraints.WEST;
+
+        // Row 1: First Name
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        panel.add(new JLabel("First Name:"), gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        panel.add(new JTextField(12), gbc);
+
+        // Row 2: Last Name
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        panel.add(new JLabel("Last Name:"), gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        panel.add(new JTextField(12), gbc);
+
+        // Row 3: Buttons (nested inside a FlowLayout panel to center them)
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        buttonPanel.add(new JButton("Submit"));
+        buttonPanel.add(new JButton("Cancel"));
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.gridwidth = 2; // Span across both columns
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.insets = new Insets(10, 0, 0, 0); // Add some space above the buttons
+        panel.add(buttonPanel, gbc);
+
+        return panel;
+    }
+
+    /** Shows the form in a window so you can compare it with the target picture. */
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(
+                () -> {
+                    JFrame frame = new JFrame("Registration");
+                    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                    frame.setContentPane(buildForm());
+                    frame.pack();
+                    frame.setVisible(true);
+                });
+    }
 }
