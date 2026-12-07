@@ -6,8 +6,8 @@
  */
 public class Rectangle {
 
-    private double width;
-    private double height;
+  private double width;
+  private double height;
 
     /**
      * Constructs a rectangle with the given width and height.
@@ -15,19 +15,19 @@ public class Rectangle {
      * @param width  the width of the rectangle
      * @param height the height of the rectangle
      */
-    public Rectangle(double width, double height) {
-        this.width = width;
-        this.height = height;
-    }
+  public Rectangle(double width, double height) {
+      this.width = width;
+      this.height = height;
+  }
 
     /**
      * Returns the area of this rectangle, i.e. {@code width * height}.
      *
      * @return the area of this rectangle
      */
-    public double area() {
-        return width * height;
-    }
+  public double area() {
+      return width * height;
+  }
 
     /**
      * Scales this rectangle uniformly by the given factor.
@@ -37,10 +37,10 @@ public class Rectangle {
      *
      * @param factor the factor by which to scale this rectangle
      */
-    public void scale(double factor) {
-        width *= factor;
-        height *= factor;
-    }
+  public void scale(double factor) {
+      width *= factor;
+      height *= factor;
+  }
 
     /**
      * Reports whether this rectangle has a strictly larger area than another.
@@ -49,7 +49,7 @@ public class Rectangle {
      * @return {@code true} if this rectangle's area is strictly greater than
      *     {@code other}'s area
      */
-    public boolean isLargerThan(Rectangle other) {
-        return area() > other.area();
-    }
+  public boolean isLargerThan(Rectangle other) {
+      return area() > other.area();
+  }
 }
